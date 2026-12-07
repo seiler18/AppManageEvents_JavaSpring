@@ -44,8 +44,12 @@ updates:
       # Se cambian a mano y juntos, junto con el pom.
       - dependency-name: eclipse-temurin
         update-types: ["version-update:semver-major"]
+      # Las menores de maven también: la etiqueta lleva el JDK en el sufijo y
+      # Dependabot leyó 3.9 → 3.10 como menor aunque cambiaba el JDK de 25 a 27
+      # (PR #9, 2026-12-07). Los parches no hacen falta: `3.9-…-25` es flotante y
+      # cada build trae el último 3.9.x.
       - dependency-name: maven
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /
